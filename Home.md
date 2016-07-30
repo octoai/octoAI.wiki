@@ -8,6 +8,10 @@ Welcome to the octo.ai wiki!
 
 - [Roadmap](https://github.com/octoai/octo.ai/wiki/Roadmap)
 
-# Bug Report/
+# Bug Report
 
 - [Issues](https://github.com/octoai/octo.ai/issues)
+
+# WishList
+
+- [Wish List](https://github.com/octoai/octo.ai/wiki/Wishlist)
