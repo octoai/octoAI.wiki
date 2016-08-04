@@ -65,23 +65,37 @@ NOTE:
 - Although we have pushed the gems to rubygems.org, but the database migration step is still dependent on running the rake task from the gems repo. So, this step becomes mandatory.
 
 
-### Creating Database
+### Initialising Database
 
-Once you have installed the `octocore` gem, you should be able to create the db schema depending on the environment. It is a rake task.
+This is a one time job. You should perform this before going further. Alongwith the `octocore` gem comes a utility called `octocore-admin`.
+
+`octocore-admin` is essentially just a convenient wrapper around `rake octo:migrate` rake task. This rake task is defined in the octocore gem. In most cases, you should use the `octocore-admin` to perform migrations and use rake task only if you understand what you are doing.
+
+#### octocore-admin
+
+The general usage of `octocore-admin` is as follows
 
 ```bash
-$ cd gems/octo-core/
-$ rake --tasks
-rake cequel:keyspace:create               # Initialize Cassandra keyspace
-rake cequel:keyspace:create_if_not_exist  # Initialize Cassandra keyspace if not exist
-rake cequel:keyspace:drop                 # Drop Cassandra keyspace
-rake cequel:keyspace:drop_if_exist        # Drop Cassandra keyspace if exist
-rake octo:init                            # Create keyspace and tables for all defined models
-rake octo:migrate                         # Synchronize all models defined in `lib/octocore/models' with Cassandra database schema
-rake octo:reset                           # Drop keyspace if exists, then create and migrate
-rake spec                                 # Run RSpec code examples
+$ octocore-admin task /path/to/config
 
-$ rake octo:migrate
+task: 				One of init, migrate, reset
+/path/to/config		The path to config directory
+```
+
+- **Create Databases**
+
+Simply creates the namespaces in cassandra. If you perform this, also perform migrate
+
+```bash
+$ octocore-admin init /path/to/config
+```
+
+- **Migrate Databases**
+
+It can synchronize the cassandra tables to the model specifications. It is non destructive in nature and does not perform db deletion. New and old models are synchronized. Preserves redis cache and kong details.
+
+```bash
+$ octocore-admin migrate /path/to/config
 loading from file: lib/octocore/config/config.yml
 loading from file: lib/octocore/config/search/index/user.yml
 loading from file: lib/octocore/config/config/config.yml
@@ -138,6 +152,15 @@ Synchronized schema for Octo::UserProfileDetails
 Synchronized schema for Octo::UserTimeline
 ```
 
+- **Reset Database**
+
+Erases the database, and creates a fresh new one. It's a power reset. Nothing is going to come back after you do this. Clears redis cache and kong details as well.
+
+
+```bash
+$ octocore-admin reset /path/to/config
+```
+
 NOTE:
 
 - Some ubuntu users have reported `rake octo:migrate` taking long time. In that case, please retry it a few times. It is known to work.
@@ -152,7 +175,14 @@ NOTE:
 ln -s /path/to/octo/config /path/to/octo/apihandler/config/config
 ```
 
+### Creating Users of Octo-platform
+
 - Use the provided `bin/kong_setup.rb` file in this repo alongwith the `bin/kong_config.yaml` to setup kong. Review the contents of yaml config file before.
+
+```bash
+$ bin/kong_setup.rb /path/to/config
+```
+
 - Follow the instructions in provided README to setup APIHandlers.
 
 ## APIConsumer
