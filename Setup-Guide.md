@@ -44,8 +44,7 @@ Before proceeding any further, make sure all the above mentioned systems are up 
 
 - Clone the [config repo](https://github.com/octoai/config)
 - The important files are `config.yml` and `kong_config.yml`.
-- `Config.yml` contains the configs for connecting to cassandra, kafka, zookeeper, redis, etc. It also defines AWS keys, logfile location, APNS gateway, mandrill keys, elasticsearch cluster details and so on. The values are typical for a local development setup and you should edit/verify them before going any further.
-- `Kong_config.yml` contains the config for your Kong setup. We use kong for API and microservices. The configs here would specify your web properties, their account details, rate limiting etc.
+- Find more details about [Configuration Files](https://github.com/octoai/octo.ai/wiki/Configuration-Files). This guide has specific and all details about configuration files, environment variables and everything you need to get octo-matic up and running.
 
 At this point, it is crucial to understand how different applications use this config. Each of the application has their own `config` directory. This directory contains a `config.yml` file which would contain configs very specific to that repo. All other common things are contained in this config repo. In order to make things work you would have to __symlink__ this config directory to the config directory inside apps. If you do not understand this, you can still move forward. The steps are mentioned for each repo. Just make sure you have the correct configs here.
 
