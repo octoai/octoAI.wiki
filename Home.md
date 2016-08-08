@@ -2,7 +2,8 @@ Welcome to the octo.ai wiki!
 
 # Setup Guide
 
-- [Setup Guide](https://github.com/octoai/octo.ai/wiki/Setup-Guide)
+- [Manual Setup](https://github.com/octoai/octo.ai/wiki/Setup-Guide)
+- [Docker Setup](https://github.com/octoai/octo.ai/wiki/Docker-Setup-Guide)
 
 # Roadmap
 
