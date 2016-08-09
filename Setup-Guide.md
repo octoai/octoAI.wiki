@@ -176,13 +176,30 @@ ln -s /path/to/octo/config /path/to/octo/apihandler/config/config
 
 ### Creating Users of Octo-platform
 
-- Use the provided `bin/kong_setup.rb` file in this repo alongwith the `bin/kong_config.yaml` to setup kong. Review the contents of yaml config file before.
+- Use the provided `bin/create_kong_config.rb` file in this repo alongwith the config directory. Review the contents of kong_yaml config file before.
 
 ```bash
-$ bin/kong_setup.rb /path/to/config
+$ bin/create_kong_config.rb ~/workspace/octo/current/config/
+Loading from Config file: /Users/pranav/workspace/octo/current/config//config.yml
+Loading from Config file: /Users/pranav/workspace/octo/current/config//kong_config.yml
+I, [2016-08-09T17:24:30.009903 #64072]  INFO -- Octo: Octo booting up.
+I, [2016-08-09T17:24:30.029038 #64072]  INFO -- Octo: I'm connected now.
+I, [2016-08-09T17:24:30.039348 #64072]  INFO -- Octo: Setting callbacks.
+I, [2016-08-09T17:24:30.045275 #64072]  INFO -- Octo: {"data"=>[{"upstream_url"=>"http://192.168.99.100:9001/update_push_token", "strip_request_path"=>true, "request_path"=>"/update_push_token", "id"=>"91ad4f1e-2834-4bdd-a42a-de61e1e872c6", "created_at"=>1468495646000, "preserve_host"=>false, "name"=>"UpdatePushToken"}, {"upstream_url"=>"http://192.168.99.100:9001/events", "strip_request_path"=>true, "request_path"=>"/events", "id"=>"c13febf5-757b-46e0-8430-c56256c766a7", "created_at"=>1468495646000, "preserve_host"=>false, "name"=>"events"}], "total"=>2}
+I, [2016-08-09T17:24:30.056998 #64072]  INFO -- Octo: Attempting to create new enterprise with name: Jaobng
+I, [2016-08-09T17:24:30.391932 #64072]  INFO -- Octo: Created templates for Enterprise: Jaobng
+I, [2016-08-09T17:24:30.394817 #64072]  INFO -- Octo: Created segents for Enterprise: Jaobng
+I, [2016-08-09T17:24:30.484397 #64072]  INFO -- Octo: Attempting to create new enterprise with name: Octo
+I, [2016-08-09T17:24:30.491406 #64072]  INFO -- Octo: Created templates for Enterprise: Octo
+I, [2016-08-09T17:24:30.496170 #64072]  INFO -- Octo: Created segents for Enterprise: Octo
+I, [2016-08-09T17:24:30.577414 #64072]  INFO -- Octo: Adding Plugin key-auth for api events
+I, [2016-08-09T17:24:30.583918 #64072]  INFO -- Octo: Adding Plugin key-auth for api UpdatePushToken
+I, [2016-08-09T17:24:30.589688 #64072]  INFO -- Octo: Adding Plugin cors for api events
+I, [2016-08-09T17:24:30.596629 #64072]  INFO -- Octo: Adding Plugin cors for api UpdatePushToken
+I, [2016-08-09T17:24:30.602885 #64072]  INFO -- Octo: Adding Plugin rate-limiting for api events for consumer: 643c19e5-a913-49d7-bc4d-ed9c9c8183d8
 ```
 
-- Follow the instructions in provided README to setup APIHandlers.
+- Follow the instructions in provided [README](https://github.com/octoai/apihandler/blob/master/README.md) to run APIHandler.
 
 ## APIConsumer
 
@@ -193,7 +210,7 @@ $ bin/kong_setup.rb /path/to/config
 ```bash
 ln -s /path/to/octo/config /path/to/octo/apiconsumer/config/config
 ```
-- Follow the README instructions to get it working.
+- Follow the [README](https://github.com/octoai/apiconsumer/blob/master/README.md) instructions to get it working.
 
 ## Recurring jobs
 
