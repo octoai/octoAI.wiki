@@ -246,23 +246,80 @@ ln -s /path/to/octo/config /path/to/octo/enterprise-dashboard/config/config
 - [https://github.com/octoai/analytics-ws](https://github.com/octoai/analytics-ws)
 - Symlink
 
+
+# How to verify setup?
+
+### Connectivity
+
 At this stage your development environment should be ready to serve the bare minimum of Octomatic platform.
 
-You can use the `fakestream` command to create fake stream of data. Once you start fakestream, you would see a series of response tokens generated from the apihandler. This establishes the working proof of
+You can use the `fakestream` command to create fake stream of data. `fakestream` comes bundled with `octocore` gem. It can be started like below
+
+```bash
+$ fakestream /path/to/config
+
+```
+
+Once you start fakestream, you would see a series of response tokens generated from the apihandler. This establishes the working proof of
 
 - API Key Setup
 - Kong setup
 - API Handler up and recieving
 
-Further if you open `redis-cli` and look for `keys`. You should see a huge list of all kinds of keys that look like below. It is again a working proof of
+To know more about this refer to [https://github.com/octoai/gems/blob/master/octo-core/bin/fakestream](https://github.com/octoai/gems/blob/master/octo-core/bin/fakestream)
+
+### Callbacks
+
+Further if you open `redis-cli` and look for `keys`. You should see a huge list of all kinds of keys that look like below.
+
+```bash
+$ redis-cli
+127.0.0.1:6379> keys *
+1) "resque:schedules"
+2) "resque:persisted_schedules"
+3) "resque:schedules_changed"
+....
+```
+
+
+It is again a working proof of
 
 - API Consumer receiving messages
 - Event callbacks and triggers happening
 
+### Data
+
 Further you can also do `cqlsh` and see that the data is actually being written into the system.
 
+```bash
+$ cqlsh
+Connected to Test Cluster at 127.0.0.1:9042.
+[cqlsh 5.0.1 | Cassandra 2.2.4 | CQL spec 3.3.1 | Native protocol v4]
+Use HELP for help.
+cqlsh> use octo_development ;
+cqlsh:octo_development> DESCRIBE users ;
 
-To know more about this refer to [https://github.com/octoai/gems/blob/master/octo-core/bin/fakestream](https://github.com/octoai/gems/blob/master/octo-core/bin/fakestream)
+CREATE TABLE octo_development.users (
+    enterprise_id uuid,
+    id bigint,
+    created_at timestamp,
+    updated_at timestamp,
+    PRIMARY KEY (enterprise_id, id)
+) WITH CLUSTERING ORDER BY (id ASC)
+    AND bloom_filter_fp_chance = 0.01
+    AND caching = '{"keys":"ALL", "rows_per_partition":"NONE"}'
+    AND comment = ''
+    AND compaction = {'class': 'org.apache.cassandra.db.compaction.SizeTieredCompactionStrategy'}
+    AND compression = {'sstable_compression': 'org.apache.cassandra.io.compress.LZ4Compressor'}
+    AND dclocal_read_repair_chance = 0.1
+    AND default_time_to_live = 0
+    AND gc_grace_seconds = 864000
+    AND max_index_interval = 2048
+    AND memtable_flush_period_in_ms = 0
+    AND min_index_interval = 128
+    AND read_repair_chance = 0.0
+    AND speculative_retry = '99.0PERCENTILE';
+```
 
 # Actually placing it in your web app
 
