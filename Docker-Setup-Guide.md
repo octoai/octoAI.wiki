@@ -39,7 +39,9 @@ $ docker-compose run apihandler octocore-admin init /apps/config
 you should see output like:
 
 loading from file: /apps/config/kong_config.yml
+
 loading from file: /apps/config/config.yml
+
 Created keyspace octo_development
 
 Run migration:
