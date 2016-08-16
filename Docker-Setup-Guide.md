@@ -2,8 +2,8 @@ Octo Docker
 
 Getting started with octo and docker is quick. We have setup a compose file which will configure octo analytics framework in just few commands. Make sure you have docker and docker-compose installed on your machine. For mac we use docker-machine. 
 
-In this guide we will build entire octo stack i.e.: apihandler, apiconsumer, recurring-jobs, dashboard with all its dependency which is cassandra, kafka & KONG.
-See the main wiki guide more information on version dependency. 
+In this guide we will build entire octo stack i.e.: apihandler, apiconsumer, recurring-jobs, dashboard with all its dependencies which is cassandra, kafka & KONG.
+See the main wiki for more information on version dependency. 
 
 
 **Setp 1:**
@@ -65,11 +65,11 @@ At this point we have successfully launched and configured containers and db.
 
 **step 5:**
 
-Launch kong and link it to either already running cassandra db container(octoai_octo_cassandra_1) or launch a seperate one. In this guide we use only one cassandra db container.
+Launch KONG and link it to either already running cassandra db container(octoai_octo_cassandra_1) or launch a seperate one. In this guide we use only one cassandra db container.
 
 $ docker run -d --name octo_kong -e "DATABASE=cassandra" --link octoai_octo_cassandra_1:cassandra -p 8000:8000 / -p 8001:8001 tushardwivedi/kong:v1
  
-check in browser with docker-machine's ip:8001(Mac) or 127.0.0.1:8001(Linux)
+Check in browser with docker-machine's ip:8001(Mac) or 127.0.0.1:8001(Linux)
  
 **Step 6:**
 
