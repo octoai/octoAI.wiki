@@ -201,6 +201,18 @@ I, [2016-08-09T17:24:30.602885 #64072]  INFO -- Octo: Adding Plugin rate-limitin
 
 - Follow the instructions in provided [README](https://github.com/octoai/apihandler/blob/master/README.md) to run APIHandler.
 
+### Adding new users later on
+
+For adding new users, you need to
+
+- Create their entry in the `kong_config.yaml` file.
+- Run the `create_kong_setup.rb` utility. This is an additive process. So, it will only add new enterprises/users and leave the existing ones untouched.
+
+### API Keys and credentials
+
+- The API Credentials are auto-generated. The only place they are exposed is in the [dashboard](https://github.com/octoai/enterprise-dashboard). The dashboard also provides a JS snippet to be embedded into the web pages. For production, this is the recommended approach.
+- On development environments, one can use a utility like [kong-dashboard](https://github.com/PGBI/kong-dashboard) to see the API keys and other kong details. This may prove helpful in debugging if you encounter issues related to kong.
+
 ## APIConsumer
 
 - This repo handles all the kafka messages pushed by APIHandler and takes actions and triggers various hooks
